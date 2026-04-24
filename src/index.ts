@@ -2,22 +2,13 @@ import { createServer } from 'node:http'
 import 'dotenv/config'
 import { createApplication } from './app/app.js'
 import { env } from "./app/common/config/env.js"
-// import db from './db/index.js'
-// import { sql } from "drizzle-orm";
+import './db/index.js'
 
 
 async function main() {
-    // try {
-    //     await db.execute(sql`SELECT 1`);
-    //     console.log("Successfully connected to DB");
-    // } catch (error) {
-    //     console.error("Error connecting to database:", error);
-    //     process.exit(1);
-    // }
-
     try {
         const server = createServer(createApplication());
-
+        
         //SERVER STARTUP (Fixed to bind to 0.0.0.0)
         server.listen(env.PORT, "0.0.0.0", () => {
             console.log(`[Server] Running in ${env.NODE_ENV} mode`);

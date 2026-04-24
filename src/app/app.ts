@@ -17,6 +17,9 @@ export function createApplication(): Application {
     app.use(express.json());
     app.use(express.urlencoded({ extended: true }));
     app.use("/public", express.static(path.resolve(process.cwd(), "public")));
+    app.use("/api", (_req, res) => {
+        res.status(404).json({ success: false, message: "API route not found" });
+    });
     app.use((req, _res, next) => {
         console.log("REQ:", req.method, req.url);
         next();
@@ -26,6 +29,9 @@ export function createApplication(): Application {
     app.get("/health", (_req: Request, res: Response): void => {
         res.status(200).json({ status: "UP", timestamp: new Date().toISOString() });
     });
+    app.get("/", (_req, res) => {
+        res.status(200).json({success: true, message: "Server is running"});
+    })
 
     // GLOBAL ERROR HANDLER
     // It catches ZodErrors, ApiErrors, and raw errors, formatting them into standard JSON responses.
