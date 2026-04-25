@@ -9,11 +9,11 @@ class ApiResponse {
         })
     }
 
-    static ok(res: Response, message: string = "ok", data = null){
+    static ok(res: Response, message: string = "ok", data: any = null){
         return new ApiResponse(res, 200, message, data)
     }
 
-    static created(res: Response, message: string = "created", data = null){
+    static created(res: Response, message: string = "created", data: any = null){
         return new ApiResponse(res, 201, message, data)
     }
 
